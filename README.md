@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Setup steps:
+1. Create a Next.js project in a folder (modern-chat)
+npx create-next-app@latest chat
+cd chat
 
-## Getting Started
+2. Install dependencies
+npm install emoji-picker-react
 
-First, run the development server:
-
-```bash
+3. Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000] with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+5. Push to GitHub
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+6. Deploy on Vercel
 
-## Learn More
+// Component structure
+    /app
+    - ChatApp.tsx: Main chat UI logic
+    - data.ts: Mock conversation data
+    - page.tsx: Renders ChatApp
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+// State management
+ const [convos, setConvos] = useState<Conversation[]>(mockData);
+  const [activeId, setActiveId] = useState<number>(1);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [input, setInput] = useState<string>("");
+  const [showEmoji, setShowEmoji] = useState<boolean>(false);
+  const [recording, setRecording] = useState<boolean>(false);
+  const [audioBlob, setAudioBlob] = useState<Blob | null>(null)
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+  // Emoji Handling
+    Uses emoji-picker-react:
+  <EmojiPicker
+  theme={Theme.DARK}
+  onEmojiClick={(emojiData) =>
+    setInput(prev => prev + emojiData.emoji)
+  }
+/>
+
+// Voice Recording
+
+Uses browser MediaRecorder API:
+Start recording:
+const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+const recorder = new MediaRecorder(stream);
+
+// Stop recording:
+recorder.stop();
+
+// File Handling
+Handled with <input type="file" />
+const file = e.target.files?.[0];
+URL.createObjectURL(file);
+
+
+Future Backend Improvements
+
+Planned upgrades:
+
+WebSocket / Realtime: 
+    -  Use Socket.IO or WebSockets
+    -  Real-time messages
+
+Authentication:
+    -  Login system
+    -  User profiles
+
+Database:
+    -  MongoDB / PostgreSQL
+    -  Store messages & users
+
+File Uploads:
+    -  Cloudinary / S3
+    -  Replace Blob URLs
+
+Voice Messages:
+    -  Store audio on server
+    -  Stream playback
+
+Push Notifications:
+    -  Firebase / OneSignal
